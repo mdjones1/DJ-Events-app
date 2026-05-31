@@ -1,5 +1,15 @@
 "use client";
 
+import { Great_Vibes } from "next/font/google";
+import Link from "next/link";
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+
+
 export default function Home() {
   return (
     <main
@@ -14,7 +24,7 @@ export default function Home() {
 
         {/* Logo Circle */}
         <div
-          className="w-60 h-60 md:w-52 md:h-52 rounded-full mb-5 mt-30 flex items-center justify-center"
+          className="w-40 h-40 md:w-52 md:h-52 rounded-full mb-12 mt-10 flex items-center justify-center"
           style={{
             background: "white",
             boxShadow:
@@ -29,18 +39,23 @@ export default function Home() {
         </div>
 
         {/* Luxury Text */}
-        <h1 className="typewriter text-white text-2xl md:text-5xl mb-10">
+        <h1 className={`${greatVibes.className} typewriter text-white text-2xl md:text-5xl mb-10`}>
           Luxury event styling for unforgettable celebrations
         </h1>
 
         {/* Button */}
-        <button className="script-btn border border-yellow-400 text-white px-12 py-4 rounded-full text-2xl">
+        <button className="script-btn bg-black/60 border border-yellow-400 text-white px-12 py-4 rounded-full text-2xl">
           View Packages
         </button>
+        <Link href="/gallery">
+  <button className="script-btn bg-black/60 border border-yellow-400 text-white px-12 py-4 rounded-full text-2xl mt-4">
+    View Gallery
+  </button>
+</Link>
       </div>
 
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+       
 
         .typewriter {
           font-family: 'Great Vibes', cursive;
